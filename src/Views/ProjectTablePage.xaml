@@ -1,0 +1,41 @@
+<!-- Defines the initial project table page layout. -->
+<Page
+    x:Class="KartProsjekt.Views.ProjectTablePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tabular="using:Microsoft.UI.Xaml.Controls.Tabular">
+
+    <Grid Padding="32" 
+          Background="{ThemeResource AppBackgroundBrush}"
+          RowSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock
+            Text="Project Table"
+            FontSize="32"
+            FontWeight="SemiBold"/>
+
+        <!-- Creates an empty read-only TableView. -->
+        <tabular:TableView
+            x:Name="ProjectTable"
+            Grid.Row="1"
+            IsReadOnly="True"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch">
+                <tabular:TableView.Columns>
+
+                    <tabular:TableViewTextColumn
+                        Header="Project Number"
+                        Width="140"
+                        Binding="{Binding ProjectNumber}"/>
+
+                </tabular:TableView.Columns>
+        </tabular:TableView>
+    </Grid>
+
+</Page>

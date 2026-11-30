@@ -67,6 +67,9 @@ public sealed partial class MainPage : Page
             case "Settings":
                 ContentFrame.Navigate(typeof(SettingsPage));
                 break;
+            case "ProjectTable":
+                ContentFrame.Navigate(typeof(ProjectTablePage));
+                break;
         }
     }
 }
