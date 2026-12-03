@@ -21,6 +21,9 @@ public static class ServiceConfiguration
         // Registers a shared ViewModel for Dashboard and Projects.
         services.AddSingleton<ProjectsViewModel>();
 
+        // Registers the project table ViewModel in the DI container.
+        services.AddTransient<ProjectTableViewModel>();
+
         var connectionString = Environment.GetEnvironmentVariable(
             "KARTPROSJEKT_CONNECTION_STRING")
             ?? throw new InvalidOperationException(

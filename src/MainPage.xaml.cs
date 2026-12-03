@@ -68,7 +68,9 @@ public sealed partial class MainPage : Page
                 ContentFrame.Navigate(typeof(SettingsPage));
                 break;
             case "ProjectTable":
-                ContentFrame.Navigate(typeof(ProjectTablePage));
+                ContentFrame.Navigate(
+                    typeof(ProjectTablePage),
+                    App.Services.GetRequiredService<ProjectTableViewModel>());
                 break;
         }
     }
