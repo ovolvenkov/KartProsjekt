@@ -182,7 +182,9 @@
                     <tabular:TableViewTextColumn.CellEditingTemplate>
                         <DataTemplate x:DataType="models:Project">
                             <ComboBox ItemsSource="{x:Bind local:ProjectTableViewModel.EditableCategoryOptions}"
-                                      SelectedItem="{Binding Category, Mode=TwoWay, UpdateSourceTrigger=Explicit}"/>
+                                      SelectedItem="{Binding Category, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
+                                      DropDownOpened="ComboBox_DropDownOpened"
+                                      DropDownClosed="ComboBox_DropDownClosed"/>
                         </DataTemplate>
                     </tabular:TableViewTextColumn.CellEditingTemplate>
                 </tabular:TableViewTextColumn>
@@ -211,7 +213,9 @@
                     <tabular:TableViewTextColumn.CellEditingTemplate>
                         <DataTemplate x:DataType="models:Project">
                             <ComboBox ItemsSource="{x:Bind local:ProjectTableViewModel.EditableStatusOptions}"
-                                      SelectedItem="{Binding Status, Mode=TwoWay, UpdateSourceTrigger=Explicit}"/>
+                                      SelectedItem="{Binding Status, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
+                                      DropDownOpened="ComboBox_DropDownOpened"
+                                      DropDownClosed="ComboBox_DropDownClosed"/>
                         </DataTemplate>
                     </tabular:TableViewTextColumn.CellEditingTemplate>
                 </tabular:TableViewTextColumn>
@@ -219,7 +223,9 @@
                     <tabular:TableViewTextColumn.CellEditingTemplate>
                         <DataTemplate x:DataType="models:Project">
                             <ComboBox ItemsSource="{x:Bind local:ProjectTableViewModel.EditablePriorityOptions}"
-                                      SelectedItem="{Binding Priority, Mode=TwoWay, UpdateSourceTrigger=Explicit}"/>
+                                      SelectedItem="{Binding Priority, Mode=TwoWay, UpdateSourceTrigger=Explicit}"
+                                      DropDownOpened="ComboBox_DropDownOpened"
+                                      DropDownClosed="ComboBox_DropDownClosed"/>
                         </DataTemplate>
                     </tabular:TableViewTextColumn.CellEditingTemplate>
                 </tabular:TableViewTextColumn>

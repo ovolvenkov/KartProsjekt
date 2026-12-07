@@ -15,6 +15,8 @@ public sealed partial class ProjectTablePage : Page
     private string? _editingPropertyName;
     private object? _editingOriginalValue;
     private bool _isActive;
+    // Tracks the active ComboBox popup during cell editing.
+    private ComboBox? _openedComboBox;
 
     public ProjectTablePage()
     {
@@ -116,6 +118,14 @@ public sealed partial class ProjectTablePage : Page
         TableView sender,
         TableViewCellEditEndingEventArgs args)
     {
+        // Prevents TableView from closing an active ComboBox editor.
+        if (args.EditAction == TableViewEditAction.Commit &&
+            _openedComboBox?.IsDropDownOpen == true)
+        {
+            args.Cancel = true;
+            return;
+        }
+
         if (_editingProject is null ||
             _editingPropertyName is null ||
             DataContext is not ProjectTableViewModel viewModel)
@@ -190,6 +200,20 @@ public sealed partial class ProjectTablePage : Page
         if (DataContext is ProjectTableViewModel viewModel)
         {
             await viewModel.LoadProjectsAsync();
+        }
+    }
+
+    // Fix Tracks the ComboBox while its dropdown is open.
+    private void ComboBox_DropDownOpened(object sender, object e)
+    {
+        _openedComboBox = sender as ComboBox;
+    }
+    // Clears the active ComboBox when its dropdown closes.
+    private void ComboBox_DropDownClosed(object sender, object e)
+    {
+        if (ReferenceEquals(_openedComboBox, sender))
+        {
+            _openedComboBox = null;
         }
     }
 }
